@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi em người anh yeuuu 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffc2da);
+overflow:hidden;
+}
+
+.page{display:none;height:100vh;justify-content:center;align-items:center;}
+.active{display:flex;}
+
+.lock-box{
+width:320px;
+background:#f8c8dc;
+padding:25px;
+border-radius:30px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.profile{
+width:140px;height:180px;
+object-fit:cover;
+border-radius:20px;
+border:4px solid white;
+}
+
+.dots{display:flex;justify-content:center;gap:10px;margin:15px 0;}
+.dot{width:12px;height:12px;border:2px solid #ff2e7e;border-radius:50%;}
+.fill{background:#ff2e7e;}
+
+.keypad{display:grid;grid-template-columns:repeat(3,70px);gap:15px;justify-content:center;}
+.key{
+width:70px;height:70px;border-radius:50%;
+background:#ffd6e7;
+display:flex;justify-content:center;align-items:center;
+font-size:20px;color:#ff2e7e;cursor:pointer;
+user-select:none;
+}
+.key:active{background:#ff9fc3;}
+
+.menu{flex-direction:column;gap:20px;}
+.menu button{
+width:220px;padding:15px;border:none;border-radius:25px;
+background:#ff9fc3;color:white;font-size:18px;cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.popup{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+display:none;justify-content:center;align-items:center;
+z-index: 1000;
+}
+
+.popup-box{
+background:#fff0f6;
+width:90%;max-width:400px;
+max-height:85vh;
+overflow:hidden;
+border-radius:25px;
+padding:20px;
+position:relative;
+}
+
+.close{
+position:absolute;right:15px;top:10px;
+cursor:pointer;font-size:20px;
+}
+
+.letter-text{
+font-family:'Dancing Script',cursive;
+font-size:24px;
+color:#ff4b7d;
+white-space:pre-line;
+}
+
+#zoomPop img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+
+/* IMAGE MARQUEE */
+.marquee-container{display:flex;flex-direction:column;gap:20px;}
+.marquee{overflow:hidden;width:100%;}
+.track{display:flex;gap:15px;width:max-content;}
+.track img{
+width:120px;height:160px;
+object-fit:cover;border-radius:20px;
+cursor:pointer;transition:0.3s;
+}
+.track img:hover{transform:scale(1.1);}
+
+.marquee-left .track{animation:scrollLeft 6s linear infinite;}
+.marquee-right .track{animation:scrollRight 6s linear infinite;}
+
+@keyframes scrollLeft{
+from{transform:translateX(0);}
+to{transform:translateX(-50%);}
+}
+@keyframes scrollRight{
+from{transform:translateX(-50%);}
+to{transform:translateX(0);}
+}
+
+/* --- PHẦN THÊM: HIỆU ỨNG TRÁI TIM --- */
+.heart-fly {
+    position: fixed;
+    bottom: -30px;
+    color: rgba(255, 182, 193, 0.6);
+    user-select: none;
+    pointer-events: none;
+    z-index: 10;
+    animation: flyUp linear forwards;
+}
+
+@keyframes flyUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="lock" class="page active">
+<div class="lock-box">
+<img src="your-image.jpg" class="profile">
+<div class="dots">
+<div class="dot"></div><div class="dot"></div>
+<div class="dot"></div><div class="dot"></div>
+</div>
+<div class="keypad">
+<div class="key">1</div><div class="key">2</div><div class="key">3</div>
+<div class="key">4</div><div class="key">5</div><div class="key">6</div>
+<div class="key">7</div><div class="key">8</div><div class="key">9</div>
+<div></div><div class="key">0</div><div class="key">x</div>
+</div>
+</div>
+</div>
+
+<div id="menu" class="page menu">
+<button onclick="openPopup('musicPop')">🎵 Music</button>
+<button onclick="openPopup('imagePop')">📸 Image</button>
+<button onclick="openPopup('letterPop')">💌 Letter</button>
+</div>
+
+<div class="popup" id="musicPop">
+<div class="popup-box" style="text-align:center;">
+<div class="close" onclick="closePopup('musicPop')">✖</div>
+<h3 style="color:#ff4b9a;">🎵 MUSIC PLAYER</h3>
+<img id="musicImg" src="img1.jpg" style="width:220px;height:220px;object-fit:cover;border-radius:25px;box-shadow:0 10px 25px rgba(255,0,120,0.3);">
+<h2 id="songTitle" style="color:#ff2e7e;margin:15px 0 5px;">Tên bài</h2>
+<div style="display:flex;justify-content:space-between;font-size:14px;color:#ff4b9a;">
+<span id="currentTime">0:00</span>
+<span id="duration">0:00</span>
+</div>
+<input type="range" id="progress" value="0" style="width:100%;accent-color:#ff2e7e;">
+<div style="margin:15px 0;display:flex;justify-content:center;align-items:center;gap:25px;">
+<button onclick="prevSong()" style="background:none;border:none;font-size:22px;color:#ff2e7e;">⏮</button>
+<button onclick="togglePlay()" style="width:65px;height:65px;border-radius:50%;background:linear-gradient(135deg,#ff2e7e,#ff6aa9);border:none;font-size:26px;color:white;box-shadow:0 5px 20px rgba(255,0,120,0.4);">
+<span id="playIcon">▶</span>
+</button>
+<button onclick="nextSong()" style="background:none;border:none;font-size:22px;color:#ff2e7e;">⏭</button>
+</div>
+<div style="max-height:180px;overflow-y:auto;background:#ffe6f1;padding:10px;border-radius:20px;">
+<div id="songList"></div>
+</div>
+<audio id="audio"></audio>
+</div>
+</div>
+
+<div class="popup" id="imagePop">
+<div class="popup-box">
+<div class="close" onclick="closePopup('imagePop')">✖</div>
+<h3 style="text-align:center;color:#ff4b9a;margin-bottom:15px;">HAPPY WOMEN'S DAY 💗</h3>
+<div class="marquee-container">
+<div class="marquee marquee-left">
+<div class="track">
+<img src="img1.jpg" onclick="zoomImg(this.src)"><img src="img2.jpg" onclick="zoomImg(this.src)"><img src="img3.jpg" onclick="zoomImg(this.src)"><img src="img4.jpg" onclick="zoomImg(this.src)"><img src="img5.jpg" onclick="zoomImg(this.src)">
+<img src="img1.jpg" onclick="zoomImg(this.src)"><img src="img2.jpg" onclick="zoomImg(this.src)"><img src="img3.jpg" onclick="zoomImg(this.src)"><img src="img4.jpg" onclick="zoomImg(this.src)"><img src="img5.jpg" onclick="zoomImg(this.src)">
+</div>
+</div>
+<div class="marquee marquee-right">
+<div class="track">
+<img src="img6.jpg" onclick="zoomImg(this.src)"><img src="img7.jpg" onclick="zoomImg(this.src)"><img src="img8.jpg" onclick="zoomImg(this.src)"><img src="img9.jpg" onclick="zoomImg(this.src)"><img src="img10.jpg" onclick="zoomImg(this.src)">
+<img src="img6.jpg" onclick="zoomImg(this.src)"><img src="img7.jpg" onclick="zoomImg(this.src)"><img src="img8.jpg" onclick="zoomImg(this.src)"><img src="img9.jpg" onclick="zoomImg(this.src)"><img src="img10.jpg" onclick="zoomImg(this.src)">
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="popup" id="letterPop">
+<div class="popup-box">
+<div class="close" onclick="closePopup('letterPop')">✖</div>
+<div id="letterText" class="letter-text"></div>
+</div>
+</div>
+
+<div class="popup" id="zoomPop" onclick="closePopup('zoomPop')">
+<img id="zoomImg">
+</div>
+
+<script>
+/* PASSWORD (Đã sửa thành 0402) */
+let password="1312";
+let input="";
+let dots=document.querySelectorAll(".dot");
+
+document.querySelectorAll(".key").forEach(key=>{
+key.addEventListener("click",function(){
+let val=this.innerText;
+if(val==="x"){
+input=input.slice(0,-1);
+dots.forEach((d,i)=>{ if(i>=input.length)d.classList.remove("fill"); });
+return;
+}
+if(input.length<4){
+input+=val;
+dots[input.length-1].classList.add("fill");
+}
+if(input.length===4){
+setTimeout(()=>{
+if(input===password){
+document.getElementById("lock").classList.remove("active");
+document.getElementById("menu").classList.add("active");
+}else{
+dots.forEach(d=>d.classList.remove("fill"));
+}
+input="";
+},200);
+}
+});
+});
+
+/* POPUP CONTROLS */
+function openPopup(id){
+document.getElementById(id).style.display="flex";
+if(id==="letterPop") startTyping();
+}
+function closePopup(id){
+document.getElementById(id).style.display="none";
+}
+function zoomImg(src){
+document.getElementById("zoomImg").src=src;
+openPopup("zoomPop");
+}
+
+/* MUSIC SETTINGS */
+let songs=[
+{title:"Ai Ngoài Anh",src:"music1.mp3",img:"img1.jpg"},
+{title:"Nơi Này Có Anh",src:"music2.mp3",img:"img2.jpg"},
+{title:"Lỡ Say Bye Là Bye",src:"music3.mp3",img:"img3.jpg"}
+];
+let current=0;
+let audio=document.getElementById("audio");
+let progress=document.getElementById("progress");
+let playIcon=document.getElementById("playIcon");
+
+function loadSong(index){
+current=index;
+audio.src=songs[current].src;
+document.getElementById("musicImg").src=songs[current].img;
+document.getElementById("songTitle").innerText=songs[current].title;
+renderList();
+audio.play();
+playIcon.innerText="⏸";
+}
+function togglePlay(){
+if(audio.paused){ audio.play(); playIcon.innerText="⏸"; }
+else { audio.pause(); playIcon.innerText="▶"; }
+}
+function nextSong(){ current=(current+1)%songs.length; loadSong(current); }
+function prevSong(){ current=(current-1+songs.length)%songs.length; loadSong(current); }
+
+audio.addEventListener("timeupdate",()=>{
+progress.value=(audio.currentTime/audio.duration)*100 || 0;
+document.getElementById("currentTime").innerText=formatTime(audio.currentTime);
+document.getElementById("duration").innerText=formatTime(audio.duration);
+});
+progress.addEventListener("input",()=>{ audio.currentTime=(progress.value/100)*audio.duration; });
+function formatTime(time){
+if(!time) return "0:00";
+let m=Math.floor(time/60); let s=Math.floor(time%60);
+if(s<10) s="0"+s; return m+":"+s;
+}
+function renderList(){
+let list=document.getElementById("songList");
+list.innerHTML="";
+songs.forEach((song,index)=>{
+list.innerHTML+=`
+<div onclick="loadSong(${index})"
+style="display:flex;align-items:center;gap:10px;padding:8px;margin-bottom:8px;border-radius:15px;background:${index===current?'#ffc2da':'white'};cursor:pointer;">
+<img src="${song.img}" style="width:45px;height:45px;border-radius:10px;object-fit:cover;">
+<span style="color:#ff2e7e;font-size:14px;">${song.title}</span>
+</div>`;
+});
+}
+loadSong(0);
+
+/* --- PHẦN GIỮ NGUYÊN TYPING CỦA BẠN --- */
+let text="Gửi cô bé ngốc nghếch đáng yêu cụa anhh 💗\nCảm ơn em đã đến bên anh, dành cho anh một tình yêu to bự mà chắc là sẽ hong ai trên đời này cho anh được. Anh biết là dạo thời gian gần đây anh làm em buồn nhìu lắm, làm em thất vọng về anh nhìu nhma anh hứa anh sẽ thay đổi, thay đổi để không làm em buồn nữa nhá.\nAnh chúc em luôn xinh đẹp và hạnh phúc.\nAnh yêu em rất nhiều!";
+function startTyping(){
+let box=document.getElementById("letterText");
+box.innerHTML="";
+let i=0;
+let interval=setInterval(()=>{
+box.innerHTML+=text.charAt(i);
+i++;
+if(i>=text.length) clearInterval(interval);
+},40);
+}
+
+/* --- TRÁI TIM BAY LÊN --- */
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-fly');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + "vw";
+    const size = Math.random() * 12 + 12 + "px";
+    heart.style.fontSize = size;
+    const duration = Math.random() * 4 + 8; // Bay chậm (8-12 giây)
+    heart.style.animationDuration = duration + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => { heart.remove(); }, duration * 1000);
+}
+setInterval(createHeart, 600);
+</script>
+
+</body>
+</html>
